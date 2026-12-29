@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root{
+  --bg:#0A0B0F; --surface:rgba(255,255,255,.045); --surface2:rgba(255,255,255,.07);
+  --text:#F4F4F6; --muted:#9CA3AF; --border:rgba(255,255,255,.08);
+  --accent:#6366F1; --accent-text:#ffffff; --danger:#E0655F;
+  --input:rgba(0,0,0,.28); --page-text:#F4F4F6; --page-muted:#9CA3AF;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-variant-numeric:tabular-nums;letter-spacing:-.011em}
+button{font:inherit;cursor:pointer;transition:background-color .18s ease,border-color .18s ease,color .18s ease,opacity .18s ease,transform .15s ease}
+button:active{transform:scale(.985)}
+a{transition:color .18s ease,background-color .18s ease,border-color .18s ease}
+input,textarea,select{font:inherit}
+.t-xs{font-size:.78em;line-height:1.45}
+.t-sm{font-size:.9em;line-height:1.5}
+.t-body{font-size:1em;line-height:1.55}
+.t-lg{font-size:1.12em;line-height:1.4}
+.display{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",system-ui,sans-serif;letter-spacing:-.032em;text-transform:none!important}
+.font-black{font-weight:680}
+.font-extrabold{font-weight:640}
+.micro{font-size:.68rem;font-weight:650;letter-spacing:.14em;text-transform:uppercase}
+.btn-primary{background:linear-gradient(135deg,#6366F1,#8B5CF6);color:#fff;box-shadow:0 8px 24px rgba(99,102,241,.28),inset 0 1px 0 rgba(255,255,255,.18)}
+.btn-primary:hover{filter:brightness(1.07)}
+.btn-primary:disabled{box-shadow:none}
+.glass{backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4)}
+.w-mark{display:flex;align-items:center;justify-content:center;border-radius:9px;background:linear-gradient(135deg,#6366F1,#8B5CF6);color:#fff;font-weight:700;letter-spacing:-.02em;flex-shrink:0}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+section{animation:fadeUp .35s ease both}
+.field{
+  width:100%;border-radius:14px;border:1px solid var(--border);
+  background:var(--input);color:var(--text);padding:.7rem .85rem;outline:none;
+  font-size:1em;line-height:1.45;overflow-wrap:anywhere;
+  transition:border-color .18s ease,box-shadow .18s ease,background-color .18s ease;
+}
+.field:focus{border-color:color-mix(in srgb,var(--accent) 70%,transparent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+.field::placeholder{color:var(--muted);opacity:.65}
+select.field option{color:#111}
+input[type="date"].field{color-scheme:dark}
+.light-theme input[type="date"].field{color-scheme:light}
+.no-scrollbar::-webkit-scrollbar{display:none}
+.no-scrollbar{scrollbar-width:none}
+.pitch-lines{background-image:radial-gradient(ellipse 90% 60% at 50% -10%,color-mix(in srgb,var(--accent) 14%,transparent),transparent 70%)}
